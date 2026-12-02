@@ -9,12 +9,13 @@
 ### Features
 
 - Catppuccin (Macchiato) theme with a minimal status bar
-- Status bar shows CPU, disk, battery, online/Tailscale VPN status
+- Status bar shows CPU, disk, battery, online status, with `on(vpn)` when Tailscale or NetBird is connected
 - Auto-save and restore sessions (`tmux-resurrect` + `tmux-continuum`)
 - Vim-style pane navigation (`h`/`j`/`k`/`l`)
 - Quick splits (`v` horizontal, `s` vertical) and friendlier window/session keys
 - Confirm-before-kill for windows and sessions
 - Universal clipboard with `allow-passthrough` enabled
+- **Session window tree** (`prefix + W`): like `prefix + w`, but lists only the windows in the current session.
 - **Lazygit popup** (`prefix + g`): opens [lazygit](https://github.com/jesseduffield/lazygit) in a centered popup for the current pane's directory — but only when lazygit is installed **and** the pane is inside a git repository (otherwise the key does nothing, so it never launches lazygit somewhere useless).
 - **Yazi file-manager toggle** (`prefix + f`): opens a [yazi](https://github.com/sxyazi/yazi) split in the current pane's directory, or closes it if the pane is already running yazi.
 
