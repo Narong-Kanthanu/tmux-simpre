@@ -41,12 +41,12 @@ The guard line is evaluated by `/bin/sh` via tmux's `run-shell`, so keep it POSI
 
 `bind-key 'f'` toggles a [yazi](https://github.com/sxyazi/yazi) file-manager split: if the current pane is already running yazi it kills the pane; otherwise, if yazi is installed, it opens a horizontal split running yazi in the pane's current path. Like `prefix + g`, it no-ops silently when yazi isn't installed.
 
-## The `prefix + W` session window tree
+## The `prefix + a` session window tree
 
-`prefix + w` lists windows from every session; `prefix + W` lists only the current session's windows:
+`prefix + w` lists windows from every session; `prefix + a` lists only the current session's windows:
 
 ```tmux
-bind-key 'W' run-shell "tmux choose-tree -w -f '##{==:##{session_id},#{session_id}}'"
+bind-key 'a' run-shell "tmux choose-tree -w -f '##{==:##{session_id},#{session_id}}'"
 ```
 
 The format is expanded twice, and the `#` / `##` split is what makes it work:
@@ -69,5 +69,5 @@ The online segment shows `on(vpn)` when **either** Tailscale (via the `fernandof
 ## Things that look like bugs but aren't
 
 - `prefix + g` does nothing when lazygit isn't installed or the pane isn't inside a git repo — that's the empty `''` branch of `if-shell` and is intentional.
-- `prefix + W` uses both `#{...}` and `##{...}` in one format string — that mix is deliberate (see above), not a typo.
+- `prefix + a` uses both `#{...}` and `##{...}` in one format string — that mix is deliberate (see above), not a typo.
 - `automatic-rename-format` shows the basename of the pane's cwd, which can make windows look identically named when you have multiple worktrees of the same repo open. That's a known trade-off, not a bug.
